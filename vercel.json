@@ -1,4 +1,11 @@
 {
   "installCommand": "npm ci",
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/complaints-procedure",
+      "destination": "/complaints",
+      "statusCode": 301
+    }
+  ]
 }

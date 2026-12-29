@@ -11,8 +11,7 @@ import React from "react";
 import aboutImage from "@assets/ChatGPT_Image_May_4,_2026,_06_03_24_PM_1777914210882.png";
 import servicesImage from "@assets/ChatGPT_Image_May_4,_2026,_06_05_49_PM_1777914363236.png";
 import logo from "@assets/oendigitalslogo2.png";
-import StickyBanner from "@/components/sticky-banner";
-import heroArt from "../attached_assets/own halloween.jpeg";
+import pageMetadata from "./metadata.json";
 
 const queryClient = new QueryClient();
 const privacyPolicyUrl =
@@ -23,15 +22,6 @@ const termsAndConditionsUrl =
   "https://docs.google.com/document/d/e/2PACX-1vSaa7Mg-fMVvzDVMo_TdC6LhGue4hQqRrCOmd9zglzxczV17zcGpzIS08Qshi5oYiZnFmlMoVgNgQ7c/pub?embedded=true";
 const complaintsProcedureUrl =
   "https://docs.google.com/document/d/e/2PACX-1vQbCsBXGNWnclAihUgcCdvyODyfYTdKNxj9yvn2Qk7azowvSQn312soPGoKewKhb0-7YHIwCXYUMeZN/pub?embedded=true";
-const websiteDesignSeoTitle = "Website Design Pembrokeshire | Oen Digitals";
-const websiteDesignMetaDescription =
-  "Website design and digital support for small businesses in Pembrokeshire and Wales. Oen Digitals creates clear, modern websites with forms, SEO basics, branding support and practical AI tools.";
-const pricingSeoTitle = "Pricing | Oen Digitals – Web Design Pembrokeshire";
-const pricingMetaDescription =
-  "Transparent website design and AI workflow consulting pricing for small businesses in Pembrokeshire and Wales. DIY lessons from £150 with clear quotes and no hidden costs.";
-const howItWorksSeoTitle = "How It Works | Oen Digitals – Web Design Pembrokeshire";
-const howItWorksMetaDescription =
-  "From first conversation to handover, see exactly how Oen Digitals works with businesses in Pembrokeshire and Wales to build practical websites.";
 type PolicySection = {
   heading: string;
   paragraphs: string[];
@@ -41,7 +31,7 @@ const privacyPolicySections: PolicySection[] = [
   {
     heading: "Who we are",
     paragraphs: [
-      "Oen Digitals provides website design, digital support and related business services. We are committed to protecting personal data and handling it in a fair, lawful and transparent way.",
+      "OEN Digitals provides website design, digital support and related business services. We are committed to protecting personal data and handling it in a fair, lawful and transparent way.",
       "If you contact us through our website form, email or direct conversation, we may process personal information so we can respond to your enquiry and deliver requested services.",
     ],
   },
@@ -89,7 +79,7 @@ const termsAndConditionsSections: PolicySection[] = [
   {
     heading: "Service scope",
     paragraphs: [
-      "Oen Digitals provides digital services including website design, content support, guidance and related consultancy for small businesses.",
+      "OEN Digitals provides digital services including website design, content support, guidance and related consultancy for small businesses.",
       "Each project is delivered according to agreed scope, timeline and payment terms confirmed in writing before work begins.",
     ],
   },
@@ -142,9 +132,10 @@ function Home() {
   return (
     <div className="min-h-screen w-full bg-background text-foreground selection:bg-primary selection:text-primary-foreground overflow-x-hidden">
       
+      <Seo {...pageMetadata["/"]} />
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 py-4 px-6 md:px-12 backdrop-blur-md bg-background/80 border-b border-border/40">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-y-2">
           <div className="flex items-center">
             <img
               src={logo}
@@ -156,46 +147,22 @@ function Home() {
               className="h-12 w-auto rounded-sm object-contain md:h-14"
             />
           </div>
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-            <a href="#services" onClick={smoothScroll} className="text-foreground/80 hover:text-primary transition-colors" data-testid="link-nav-services">Services</a>
-            <a href="#process" onClick={smoothScroll} className="text-foreground/80 hover:text-primary transition-colors" data-testid="link-nav-process">Process</a>
+          <div className="order-last flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-medium lg:order-none lg:w-auto lg:gap-6">
+            <a href="/website-design-pembrokeshire" className="text-foreground/80 hover:text-primary transition-colors">Website Design</a>
+            <a href="#services" onClick={smoothScroll} className="text-foreground/80 hover:text-primary transition-colors" data-testid="link-nav-services">Digital Support</a>
+            <a href="/how-it-works" className="text-foreground/80 hover:text-primary transition-colors" data-testid="link-nav-process">How It Works</a>
+            <a href="/pricing" className="text-foreground/80 hover:text-primary transition-colors">Pricing</a>
             <a href="#about" onClick={smoothScroll} className="text-foreground/80 hover:text-primary transition-colors" data-testid="link-nav-about">About</a>
             <a href="#contact" onClick={smoothScroll} className="text-foreground/80 hover:text-primary transition-colors" data-testid="link-nav-contact">Contact</a>
           </div>
-          <Button asChild className="rounded-full shadow-lg shadow-primary/20 hidden sm:inline-flex" data-testid="button-nav-cta">
+          <Button asChild className="rounded-full shadow-lg shadow-primary/20 inline-flex" data-testid="button-nav-cta">
             <a href="#contact" onClick={smoothScroll}>Book a Call</a>
           </Button>
         </div>
       </nav>
 
-      {/* Sticky Halloween banner */}
-      <StickyBanner
-        id="halloween-banner"
-        headline="Halloween Offer — Starter websites from £650"
-        copy="Get your business seen — quick accessible starter sites."
-        ctaText="Book Now"
-        ctaHref="#contact"
-        startDate="2026-10-01"
-        endDate="2026-11-01"
-      />
-
       {/* Hero Section */}
-      <section id="hero" className="halloween-hero relative pt-28 pb-16 md:pt-40 md:pb-28 px-6 md:px-12 overflow-hidden flex flex-col items-center text-center">
-        <div className="halloween-hero__decor top-0 left-0 w-48 h-48 -translate-y-4 -translate-x-4">
-          {/* spiderweb + hanging spider */}
-          <svg className="pointer-events-none" width="160" height="160" viewBox="0 0 160 160" fill="none" aria-hidden>
-            <path d="M20 10 C40 20, 70 30, 80 30" stroke="#c9a07a" strokeWidth="2" />
-          </svg>
-        </div>
-        <div className="absolute inset-0 -z-10" aria-hidden>
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(255,246,238,1)] to-[rgba(255,240,230,1)]"></div>
-          {/* left perimeter decoration using background-position to focus pumpkin area */}
-          <div className="halloween-hero__decor--left" style={{backgroundImage:`url(${heroArt})`}} />
-          {/* right perimeter decoration focusing on bottom-right pumpkin */}
-          <div className="halloween-hero__decor--right" style={{backgroundImage:`url(${heroArt})`}} />
-          <div className="hero-overlay" aria-hidden />
-        </div>
-        
+      <section id="hero" className="relative pt-44 pb-16 sm:pt-40 md:pb-28 px-6 md:px-12 overflow-hidden flex flex-col items-center text-center">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -203,11 +170,11 @@ function Home() {
           className="max-w-4xl mx-auto"
           data-testid="section-hero"
         >
-          <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-[1.1] text-foreground halloween-hero__center">
-            Web Design & Digital Support for Small Businesses in <span className="text-primary">Wales</span> and <span className="text-primary">Pembrokeshire</span>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-8 leading-[1.1] text-foreground">
+            Web Design and Digital Support in <span className="text-primary">Pembrokeshire</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto font-medium">
-            Most small businesses in Wales have a website that cost them money and doesn&apos;t do much else. I fix that — and I make sure you understand it, so you&apos;re never dependent on anyone to keep it running.
+            OEN Digitals is an independent web design and digital support business based in Haverfordwest, Pembrokeshire. I help small businesses build professional websites, improve their online presence and gain the confidence to manage their digital tools.
           </p>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-wider mb-6 border border-primary/20">
             <span className="relative flex h-2 w-2">
@@ -328,7 +295,7 @@ function Home() {
           <div className="mb-16 md:w-2/3">
             <h2 className="text-sm font-bold uppercase tracking-widest text-primary mb-3">Core Services</h2>
             <h3 className="text-4xl md:text-5xl font-bold text-foreground">Website Design, Digital Coaching & SEO Support</h3>
-            <p className="text-lg text-muted-foreground mt-4 max-w-2xl">No packages, no upsells, no overwhelming you with things you don&apos;t need. Just the right tools, explained properly, built to last.</p>
+            <p className="text-lg text-muted-foreground mt-4 max-w-2xl">Flexible pricing, with every project quoted individually. I’ll explain what you need and show you how to use it.</p>
           </div>
 
           {/* Services hero image */}
@@ -364,7 +331,11 @@ function Home() {
               title="Confidence-First Web Design"
               description="Built for everyone, including people with low digital confidence or SEND needs. A website that confuses your visitors isn&apos;t working for you."
               delay={0.2}
-            />
+            >
+              <a className="mt-4 font-semibold text-primary underline underline-offset-4" href="/website-design-pembrokeshire">
+                Website design for Pembrokeshire businesses
+              </a>
+            </ServiceCard>
             <ServiceCard 
               icon={<Shield className="h-8 w-8 text-primary" />}
               title="AI Workflow Consulting"
@@ -384,7 +355,7 @@ function Home() {
       {/* About Section */}
       <section id="about" className="py-24 px-6 md:px-12 bg-muted/50 border-y border-border/50">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12" data-testid="section-about">
-          <h2 className="sr-only">About Oen Digitals</h2>
+          <h2 className="sr-only">About OEN Digitals</h2>
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -596,8 +567,11 @@ function Seo({ title, description }: { title: string; description: string }) {
 function SiteFooter() {
   return (
     <footer className="py-8 text-center text-muted-foreground bg-secondary/95 text-sm border-t border-white/5">
-      <p>&copy; 2026 Oen Digitals. All rights reserved.</p>
+      <p>&copy; 2026 OEN Digitals. All rights reserved.</p>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="/website-design-pembrokeshire" className="text-foreground/70 hover:text-primary transition-colors">
+          Website Design
+        </a>
         <a
           href="/how-it-works"
           className="inline-flex text-foreground/70 hover:text-primary transition-colors"
@@ -615,7 +589,7 @@ function SiteFooter() {
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex text-foreground/70 hover:text-primary transition-colors"
-          aria-label="Oen Digitals on Facebook"
+          aria-label="OEN Digitals on Facebook"
         >
           Facebook
         </a>
@@ -687,8 +661,7 @@ function CookieBanner() {
 function PrivacyPolicy() {
   return (
     <PolicyPage
-      title="OEN Digitals Privacy Policy"
-      description="Read how Oen Digitals collects, uses and protects personal information for website enquiries and service delivery."
+      {...pageMetadata["/privacy-policy"]}
       sections={privacyPolicySections}
       sourceUrl={privacyPolicyUrl}
     />
@@ -698,8 +671,7 @@ function PrivacyPolicy() {
 function CookiePolicy() {
   return (
     <PolicyPage
-      title="OEN Digitals Cookie Policy"
-      description="Learn how cookies are used on the Oen Digitals website and how to control cookie settings in your browser."
+      {...pageMetadata["/cookie"]}
       sections={cookiePolicySections}
       sourceUrl={cookiePolicyUrl}
     />
@@ -709,8 +681,7 @@ function CookiePolicy() {
 function TermsAndConditions() {
   return (
     <PolicyPage
-      title="OEN Digitals Terms and Conditions"
-      description="Key terms covering project scope, delivery, payments and responsibilities when working with Oen Digitals."
+      {...pageMetadata["/terms-and-conditions"]}
       sections={termsAndConditionsSections}
       sourceUrl={termsAndConditionsUrl}
     />
@@ -720,8 +691,7 @@ function TermsAndConditions() {
 function ComplaintsProcedure() {
   return (
     <PolicyPage
-      title="OEN Digitals Complaints Procedure"
-      description="Understand the steps for raising a complaint and how Oen Digitals handles and resolves service concerns."
+      {...pageMetadata["/complaints"]}
       sections={complaintsProcedureSections}
       sourceUrl={complaintsProcedureUrl}
     />
@@ -793,7 +763,7 @@ function HowItWorksPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Seo title={howItWorksSeoTitle} description={howItWorksMetaDescription} />
+      <Seo {...pageMetadata["/how-it-works"]} />
 
       <header className="border-b border-border/40 bg-background/95 px-6 py-5 md:px-12">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
@@ -809,7 +779,7 @@ function HowItWorksPage() {
           </a>
           <div className="flex items-center gap-3">
             <Button asChild variant="outline" className="rounded-full">
-              <a href="/website-design-pembrokeshire">Services</a>
+              <a href="/website-design-pembrokeshire">Website Design</a>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
               <a href="/pricing">Pricing</a>
@@ -831,7 +801,7 @@ function HowItWorksPage() {
               Simple from start to <span className="text-primary italic">handover</span>
             </h1>
             <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-              No jargon, no unnecessary meetings and no surprises. This is exactly what working with Oen Digitals looks like from first conversation to launch.
+              No jargon, no unnecessary meetings and no surprises. This is exactly what working with OEN Digitals looks like from first conversation to launch.
             </p>
             <p className="mx-auto mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">
               <MapPin className="h-4 w-4 text-primary" /> Based in Haverfordwest, supporting businesses across Wales and beyond
@@ -952,7 +922,7 @@ function HowItWorksPage() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg" className="h-12 rounded-full px-8">
-                <a href="mailto:enquiries@oendigitals.co.uk">Email Oen Digitals</a>
+                <a href="mailto:enquiries@oendigitals.co.uk">Email OEN Digitals</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-12 rounded-full px-8">
                 <a href="/pricing">See pricing</a>
@@ -1048,7 +1018,7 @@ function PricingPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Seo title={pricingSeoTitle} description={pricingMetaDescription} />
+      <Seo {...pageMetadata["/pricing"]} />
 
       <header className="border-b border-border/40 bg-background/95 px-6 py-5 md:px-12">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
@@ -1064,7 +1034,7 @@ function PricingPage() {
           </a>
           <div className="flex items-center gap-3">
             <Button asChild variant="outline" className="rounded-full">
-              <a href="/website-design-pembrokeshire">Services</a>
+              <a href="/website-design-pembrokeshire">Website Design</a>
             </Button>
             <Button asChild className="rounded-full shadow-lg shadow-primary/20">
               <a href="/#contact">Get in touch</a>
@@ -1191,7 +1161,7 @@ function PricingPage() {
               Send a quick enquiry and get a simple recommendation with a clear quote you can understand.
             </p>
             <Button asChild size="lg" className="h-12 rounded-full px-8">
-              <a href="mailto:enquiries@oendigitals.co.uk">Email Oen Digitals</a>
+              <a href="mailto:enquiries@oendigitals.co.uk">Email OEN Digitals</a>
             </Button>
           </div>
         </section>
@@ -1206,10 +1176,7 @@ function PricingPage() {
 function WebsiteDesignPembrokeshire() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Seo
-        title={websiteDesignSeoTitle}
-        description={websiteDesignMetaDescription}
-      />
+      <Seo {...pageMetadata["/website-design-pembrokeshire"]} />
 
       <header className="border-b border-border/40 bg-background/95 px-6 py-5 md:px-12">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
@@ -1266,7 +1233,7 @@ function WebsiteDesignPembrokeshire() {
                 </a>
               </Button>
               <Button size="lg" variant="outline" asChild className="h-14 rounded-full px-8">
-                <a href="mailto:enquiries@oendigitals.co.uk">Email Oen Digitals</a>
+                <a href="mailto:enquiries@oendigitals.co.uk">Email OEN Digitals</a>
               </Button>
             </div>
           </div>
@@ -1280,7 +1247,7 @@ function WebsiteDesignPembrokeshire() {
                 Who This Is For
               </h2>
               <p className="text-lg leading-relaxed text-muted-foreground">
-                Oen Digitals works with local businesses across Pembrokeshire
+                OEN Digitals works with local businesses across Pembrokeshire
                 and Wales looking for straightforward, modern digital support
                 without unnecessary complexity.
               </p>
@@ -1395,7 +1362,7 @@ function WebsiteDesignPembrokeshire() {
             </h2>
             <div className="mx-auto max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
-                Oen Digitals focuses on practical digital solutions for real
+                OEN Digitals focuses on practical digital solutions for real
                 local businesses — not overcomplicated systems that are
                 difficult to manage later.
               </p>
@@ -1408,16 +1375,16 @@ function WebsiteDesignPembrokeshire() {
           </div>
         </section>
 
-        {/* Why Choose Oen Digitals */}
+        {/* Why Choose OEN Digitals */}
         <section className="border-y border-border/50 bg-secondary px-6 py-16 md:px-12">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10 max-w-3xl">
               <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
-                Why Choose Oen Digitals
+                Why Choose OEN Digitals
               </h2>
               <p className="text-lg leading-relaxed text-muted-foreground">
                 Local businesses often need someone trustworthy, approachable,
-                responsive and understandable. Oen Digitals is built around
+                responsive and understandable. OEN Digitals is built around
                 practical support, clear communication and digital work that
                 feels manageable.
               </p>
@@ -1426,7 +1393,7 @@ function WebsiteDesignPembrokeshire() {
               <FeatureCard
                 icon={<MapPin className="h-7 w-7 text-primary" />}
                 title="Local & Personable"
-                description="Oen Digitals works closely with businesses across Pembrokeshire and Wales, offering straightforward digital support without unnecessary jargon or pressure."
+                description="OEN Digitals works closely with businesses across Pembrokeshire and Wales, offering straightforward digital support without unnecessary jargon or pressure."
               />
               <FeatureCard
                 icon={<Monitor className="h-7 w-7 text-primary" />}
@@ -1446,7 +1413,7 @@ function WebsiteDesignPembrokeshire() {
               <FeatureCard
                 icon={<Bot className="h-7 w-7 text-primary" />}
                 title="AI-Aware & Forward Thinking"
-                description="Oen Digitals explores practical AI-assisted workflows and tools that can help businesses improve efficiency, content planning and customer experience without overcomplicating operations."
+                description="OEN Digitals explores practical AI-assisted workflows and tools that can help businesses improve efficiency, content planning and customer experience without overcomplicating operations."
               />
             </div>
             <p className="mt-10 rounded-lg border border-primary/20 bg-background p-6 text-center text-lg font-medium leading-relaxed text-foreground">
@@ -1464,19 +1431,17 @@ function WebsiteDesignPembrokeshire() {
                 Recent Projects
               </h2>
               <p className="text-lg leading-relaxed text-muted-foreground">
-                Oen Digitals is currently working with local businesses and
+                OEN Digitals is currently working with local businesses and
                 creative projects across Pembrokeshire and Wales.
               </p>
             </div>
             <div className="grid gap-8 md:grid-cols-[1fr_0.8fr]">
               <div className="rounded-lg border border-border/50 bg-card p-7">
                 <p className="mb-5 text-lg leading-relaxed text-muted-foreground">
-                  Selected project examples and case studies will be added as
-                  work is completed and approved for public showcase.
+                  An independent healthcare practice in Pembrokeshire had a two-column website that didn’t explain its services clearly.
                 </p>
                 <p className="text-lg leading-relaxed text-muted-foreground">
-                  If you would like to discuss a project or collaboration,
-                  please get in touch.
+                  I rebuilt the site using the practice’s existing Carrd subscription. Patients could see what the practice offered and how to enquire, with no extra platform cost for the practice.
                 </p>
               </div>
               <div className="rounded-lg border border-primary/20 bg-secondary p-7">
@@ -1513,12 +1478,17 @@ function WebsiteDesignPembrokeshire() {
                 {
                   question: "Do you only work with businesses in Pembrokeshire?",
                   answer:
-                    "No — while Oen Digitals is based in Wales and works with many local businesses, support can also be provided remotely for clients across the UK.",
+                    "No — while OEN Digitals is based in Wales and works with many local businesses, support can also be provided remotely for clients across the UK.",
                 },
                 {
                   question: "How much does a website cost?",
                   answer:
-                    "Every project is different depending on the size, functionality and support required. Quotes are tailored to each business based on the agreed scope of work.",
+                    (
+                      <>
+                        Small business websites start at £650. You’ll receive a written quote based on your requirements before work begins. See our{" "}
+                        <a href="/pricing" className="font-semibold text-primary underline underline-offset-4">website design pricing</a>.
+                      </>
+                    ),
                 },
                 {
                   question: "Do you offer ongoing support after a website goes live?",
@@ -1538,7 +1508,7 @@ function WebsiteDesignPembrokeshire() {
                 {
                   question: "Can you help with branding and digital setup too?",
                   answer:
-                    "Yes. Oen Digitals can support with branding direction, digital presentation, contact systems and practical online setup for small businesses.",
+                    "Yes. OEN Digitals can support with branding direction, digital presentation, contact systems and practical online setup for small businesses.",
                 },
                 {
                   question: "Do you use AI tools?",
@@ -1583,7 +1553,7 @@ function WebsiteDesignPembrokeshire() {
                 </a>
               </Button>
               <Button size="lg" variant="outline" asChild className="h-14 rounded-full px-8">
-                <a href="mailto:enquiries@oendigitals.co.uk">Email Oen Digitals</a>
+                <a href="mailto:enquiries@oendigitals.co.uk">Email OEN Digitals</a>
               </Button>
             </div>
             <p className="mt-8 text-sm font-medium text-muted-foreground">
@@ -1683,7 +1653,7 @@ function FeatureCard({ icon, title, description }: { icon: React.ReactNode; titl
   );
 }
 
-function ServiceCard({ icon, title, description, delay }: { icon: React.ReactNode, title: string, description: string, delay: number }) {
+function ServiceCard({ icon, title, description, delay, children }: { children?: React.ReactNode, icon: React.ReactNode, title: string, description: string, delay: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -1698,6 +1668,7 @@ function ServiceCard({ icon, title, description, delay }: { icon: React.ReactNod
           </div>
           <h4 className="text-2xl font-bold mb-3 text-foreground">{title}</h4>
           <p className="text-muted-foreground leading-relaxed flex-grow">{description}</p>
+          {children}
         </CardContent>
       </Card>
     </motion.div>
@@ -1734,7 +1705,6 @@ function Router() {
       <Route path="/cookie" component={CookiePolicy} />
       <Route path="/terms-and-conditions" component={TermsAndConditions} />
       <Route path="/complaints" component={ComplaintsProcedure} />
-      <Route path="/complaints-procedure" component={ComplaintsProcedure} />
       <Route path="/website-design-pembrokeshire" component={WebsiteDesignPembrokeshire} />
       <Route component={NotFound} />
     </Switch>
@@ -1750,26 +1720,6 @@ function App() {
     return () => {
       cancelAnimationFrame(frameId);
     };
-  }, []);
-
-  // Toggle the isolated Halloween theme for the campaign period or when forced via ?promo=force
-  React.useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const force = params.get("promo") === "force";
-      const now = new Date();
-      const campaignStart = new Date("2026-10-01T00:00:00Z");
-      const campaignEnd = new Date("2026-11-01T00:00:00Z");
-      const inRange = now >= campaignStart && now < campaignEnd;
-      if (force || inRange) {
-        document.documentElement.classList.add("halloween");
-      }
-      return () => {
-        document.documentElement.classList.remove("halloween");
-      };
-    } catch (e) {
-      // ignore
-    }
   }, []);
 
   return (

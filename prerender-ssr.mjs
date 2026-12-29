@@ -15,65 +15,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, "dist/public");
 const TEMPLATE_FILE = path.join(DIST_DIR, "index.html");
 
-const ROUTES = [
-  "/",
-  "/how-it-works",
-  "/pricing",
-  "/website-design-pembrokeshire",
-  "/privacy-policy",
-  "/cookie",
-  "/terms-and-conditions",
-  "/complaints",
-  "/complaints-procedure",
-];
-
-const META = {
-  "/": {
-    title: "Web Design & Digital Support in Wales | OEN Digitals",
-    description:
-      "Web design, booking systems and digital coaching for small businesses in Pembrokeshire and Wales. Simple, effective websites built with confidence.",
-  },
-  "/how-it-works": {
-    title: "How It Works | Oen Digitals – Web Design Pembrokeshire",
-    description:
-      "From first conversation to handover, see exactly how Oen Digitals works with businesses in Pembrokeshire and Wales to build practical websites.",
-  },
-  "/pricing": {
-    title: "Pricing | Oen Digitals – Web Design Pembrokeshire",
-    description:
-      "Transparent website design and AI workflow consulting pricing for small businesses in Pembrokeshire and Wales. DIY lessons from £150 with clear quotes and no hidden costs.",
-  },
-  "/website-design-pembrokeshire": {
-    title: "Website Design Pembrokeshire | Oen Digitals",
-    description:
-      "Website design and digital support for small businesses in Pembrokeshire and Wales. Oen Digitals creates clear, modern websites with forms, SEO basics, branding support and practical AI tools.",
-  },
-  "/privacy-policy": {
-    title: "Privacy Policy | Oen Digitals",
-    description:
-      "How Oen Digitals collects, uses and protects personal data when you use the website or contact the business.",
-  },
-  "/cookie": {
-    title: "Cookie Policy | Oen Digitals",
-    description:
-      "Read how cookies are used on the Oen Digitals website and how you can manage your cookie preferences.",
-  },
-  "/terms-and-conditions": {
-    title: "Terms & Conditions | Oen Digitals",
-    description:
-      "Terms and conditions covering Oen Digitals services, payments, delivery and client responsibilities.",
-  },
-  "/complaints": {
-    title: "Complaints Procedure | Oen Digitals",
-    description:
-      "How to raise a complaint and what happens when Oen Digitals receives a service issue or concern.",
-  },
-  "/complaints-procedure": {
-    title: "Complaints Procedure | Oen Digitals",
-    description:
-      "How to raise a complaint and what happens when Oen Digitals receives a service issue or concern.",
-  },
-};
+const META = JSON.parse(fs.readFileSync(path.join(__dirname, "src/metadata.json"), "utf8"));
 
 function escapeHtml(value) {
   return value
@@ -140,11 +82,13 @@ async function main() {
 
   const template = fs.readFileSync(TEMPLATE_FILE, "utf8");
 
+  const manifest = JSON.parse(fs.readFileSync(path.join(DIST_DIR, ".vite/manifest.json"), "utf8"));
   const vite = await createViteServer({
     root: __dirname,
     appType: "custom",
     server: {
       middlewareMode: true,
+      ws: false,
     },
   });
 
@@ -152,8 +96,7 @@ async function main() {
     const appModule = await vite.ssrLoadModule("/src/App.tsx");
     const App = appModule.default;
 
-    for (const route of ROUTES) {
-      const meta = META[route] ?? META["/"];
+    for (const [route, meta] of Object.entries(META)) {
       const appHtml = renderToString(
         React.createElement(
           WouterRouter,
@@ -162,9 +105,15 @@ async function main() {
         ),
       );
 
+      // The SSR loader uses source paths. Resolve them to the client build's hashed files.
+      const publishedHtml = appHtml.replace(/src="\/(attached_assets\/[^"]+)"/g, (_, source) => {
+        const asset = manifest[source];
+        if (!asset) throw new Error("Missing production asset " + source);
+        return 'src="' + vite.config.base + asset.file + '"';
+      });
       const pageHtml = template.replace(
         /<div id="root"><\/div>/,
-        `<div id="root">${appHtml}</div>`,
+        `<div id="root">${publishedHtml}</div>`,
       );
 
       const finalHtml = injectPageMeta(

@@ -40,6 +40,7 @@ export default defineConfig({
   root: path.resolve(import.meta.dirname),
   build: {
     outDir: outputDir,
+    manifest: true,
     emptyOutDir: true,
     rollupOptions: {
       output: {
